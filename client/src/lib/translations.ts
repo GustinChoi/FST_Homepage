@@ -70,7 +70,7 @@ export const english = {
   "전화": "Phone",
   "이메일": "Email",
   "주소": "Address",
-  "서울시 강서구 마곡동 799-9 마곡그랑타워 B동510호 / 강원도 춘천시 춘천로 188 211-A27호": "Room 510, Building B, Magok Grand Tower, 799-9 Magok-dong, Gangseo-gu, Seoul / Room 211-A27, 188 Chuncheon-ro, Chuncheon-si, Gangwon-do, South Korea",
+  "서울시 강서구 마곡동 799-9 마곡 그랑트윈타워 B동510호 / 강원도 춘천시 춘천로 188 211-A27호": "Room 510, Building B, Magok Grand Twin Tower, 799-9 Magok-dong, Gangseo-gu, Seoul / Room 211-A27, 188 Chuncheon-ro, Chuncheon-si, Gangwon-do, South Korea",
   "FairSysTech는 고객의 가장 가까운 곳에서 가장 전문적인 해답을 제시하고 함께합니다": "FairSysTech stays close to our customers, providing expert answers and support every step of the way.",
   "이름": "Name",
   "홍길동": "Your name",
