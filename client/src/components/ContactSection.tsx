@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { useState } from 'react';
 
@@ -10,6 +11,7 @@ import { useState } from 'react';
  */
 
 export default function ContactSection() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -40,18 +42,18 @@ export default function ContactSection() {
   const contactInfo = [
     {
       icon: Phone,
-      label: '전화',
+      label: t("전화"),
       value: '02-2038-8366',
     },
     {
       icon: Mail,
-      label: '이메일',
+      label: t("이메일"),
       value: 'csa@fairsystech.com',
     },
     {
       icon: MapPin,
-      label: '주소',
-      value: '서울시 강서구 마곡동 799-9 마곡그랑타워 B동510호 / 강원도 춘천시 춘천로 188 211-A27호',
+      label: t("주소"),
+      value: t("서울시 강서구 마곡동 799-9 마곡그랑타워 B동510호 / 강원도 춘천시 춘천로 188 211-A27호"),
     },
   ];
 
@@ -75,8 +77,7 @@ export default function ContactSection() {
             Contact US
           </h2>
           <p className="text-lg text-[#666666] leading-relaxed">
-            FairSysTech는 고객의 가장 가까운 곳에서
-가장 전문적인 해답을 제시하고 함께합니다
+            {t("FairSysTech는 고객의 가장 가까운 곳에서 가장 전문적인 해답을 제시하고 함께합니다")}
           </p>
         </div>
 
@@ -108,7 +109,7 @@ export default function ContactSection() {
               {/* Name */}
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-[#1A1A1A] mb-2">
-                  이름
+                  {t("이름")}
                 </label>
                 <input
                   type="text"
@@ -118,14 +119,14 @@ export default function ContactSection() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-lg border border-[#E0E0E0] focus:outline-none focus:border-[#17B8A0] focus:ring-2 focus:ring-[#17B8A0]/20 transition-all"
-                  placeholder="홍길동"
+                  placeholder={t("홍길동")}
                 />
               </div>
 
               {/* Email */}
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-[#1A1A1A] mb-2">
-                  이메일
+                  {t("이메일")}
                 </label>
                 <input
                   type="email"
@@ -143,7 +144,7 @@ export default function ContactSection() {
             {/* Phone */}
             <div>
               <label htmlFor="phone" className="block text-sm font-semibold text-[#1A1A1A] mb-2">
-                전화
+                {t("전화")}
               </label>
               <input
                 type="tel"
@@ -159,7 +160,7 @@ export default function ContactSection() {
             {/* Message */}
             <div>
               <label htmlFor="message" className="block text-sm font-semibold text-[#1A1A1A] mb-2">
-                메시지
+                {t("메시지")}
               </label>
               <textarea
                 id="message"
@@ -169,7 +170,7 @@ export default function ContactSection() {
                 required
                 rows={5}
                 className="w-full px-4 py-3 rounded-lg border border-[#E0E0E0] focus:outline-none focus:border-[#17B8A0] focus:ring-2 focus:ring-[#17B8A0]/20 transition-all resize-none"
-                placeholder="문의 내용을 입력해주세요."
+                placeholder={t("문의 내용을 입력해주세요.")}
               />
             </div>
 
@@ -178,13 +179,13 @@ export default function ContactSection() {
               type="submit"
               className="w-full btn-primary px-8 py-3 rounded-lg flex items-center justify-center gap-2 group"
             >
-              {submitted ? '전송 완료!' : '메시지 전송'}
+              {submitted ? t("전송 완료!") : t("메시지 전송")}
               {!submitted && <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
             </button>
 
             {submitted && (
               <div className="p-4 bg-[#17B8A0]/10 text-[#17B8A0] rounded-lg text-center font-semibold">
-                감사합니다! 곧 연락드리겠습니다.
+                {t("감사합니다! 곧 연락드리겠습니다.")}
               </div>
             )}
           </form>

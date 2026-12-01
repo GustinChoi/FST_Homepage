@@ -5,6 +5,7 @@ import { Route, Router, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { LanguageProvider } from "./contexts/LanguageContext";
 
 
 function Routes() {
@@ -26,6 +27,7 @@ function Routes() {
 function App() {
   return (
     <ErrorBoundary>
+      <LanguageProvider>
       <ThemeProvider
         defaultTheme="light"
         // switchable
@@ -37,6 +39,7 @@ function App() {
           </Router>
         </TooltipProvider>
       </ThemeProvider>
+      </LanguageProvider>
     </ErrorBoundary>
   );
 }

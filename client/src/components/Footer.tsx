@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 /**
  * Footer Component - FairSysTech Footer
  * Design: Modern Minimalism with Tech Sophistication
@@ -7,6 +8,7 @@
  */
 
 export default function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -18,8 +20,7 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-bold mb-4">FairSysTech</h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              기업의 디지털 신뢰성을 구현하는 기술 전문 기업입니다.
-              네트워크 구축, 보안, IT 솔루션을 통해 비즈니스 성공을 지원합니다.
+              {t("기업의 디지털 신뢰성을 구현하는 기술 전문 기업입니다. 네트워크 구축, 보안, IT 솔루션을 통해 비즈니스 성공을 지원합니다.")}
             </p>
           </div>
 
@@ -31,17 +32,17 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
                 <a href="#work" className="hover:text-[#17B8A0] transition-colors">
-                  네트워크 구축
+                  {t("네트워크 구축")}
                 </a>
               </li>
               <li>
                 <a href="#work" className="hover:text-[#17B8A0] transition-colors">
-                  보안 솔루션
+                  {t("보안 솔루션")}
                 </a>
               </li>
               <li>
                 <a href="#work" className="hover:text-[#17B8A0] transition-colors">
-                  IT 솔루션
+                  {t("IT 솔루션")}
                 </a>
               </li>
             </ul>

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { ArrowRight } from 'lucide-react';
 
 /**
@@ -14,6 +15,7 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ onCtaClick }: HeroSectionProps) {
+  const { t } = useLanguage();
   return (
     <section
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
@@ -46,8 +48,7 @@ export default function HeroSection({ onCtaClick }: HeroSectionProps) {
 
           {/* Subheading */}
           <p className="text-lg md:text-xl text-[#666666] mb-8 leading-relaxed">
-            FairSysTech는 기업의 네트워크 구축, 보안, IT 솔루션을 통해 디지털 신뢰성을 구현합니다.
-            최고의 기술력과 전문성으로 귀사의 성공을 지원합니다.
+            {t("FairSysTech는 기업의 네트워크 구축, 보안, IT 솔루션을 통해 디지털 신뢰성을 구현합니다. 최고의 기술력과 전문성으로 귀사의 성공을 지원합니다.")}
           </p>
 
           {/* CTA Buttons */}
@@ -56,7 +57,7 @@ export default function HeroSection({ onCtaClick }: HeroSectionProps) {
               onClick={onCtaClick}
               className="btn-primary px-8 py-3 rounded-lg flex items-center justify-center gap-2 group"
             >
-              시작하기
+              {t("시작하기")}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             <a
@@ -67,7 +68,7 @@ export default function HeroSection({ onCtaClick }: HeroSectionProps) {
   }}
   className="px-8 py-3 rounded-lg border-2 border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#F5F5F5] transition-colors font-semibold inline-block cursor-pointer"
 >
-  더 알아보기
+  {t("더 알아보기")}
 </a>
           </div>
 

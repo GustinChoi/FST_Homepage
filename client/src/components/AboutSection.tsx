@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { CheckCircle2 } from 'lucide-react';
 
 /**
@@ -9,22 +10,23 @@ import { CheckCircle2 } from 'lucide-react';
  */
 
 export default function AboutSection() {
+  const { t } = useLanguage();
   const values = [
     {
-      title: '신뢰성',
-      description: '견고한 기술과 일관된 서비스로 고객의 신뢰를 구축합니다.',
+      title: t("신뢰성"),
+      description: t("견고한 기술과 일관된 서비스로 고객의 신뢰를 구축합니다."),
     },
     {
-      title: '혁신',
-      description: '최신 기술 트렌드를 선도하며 지속적인 개선을 추구합니다.',
+      title: t("혁신"),
+      description: t("최신 기술 트렌드를 선도하며 지속적인 개선을 추구합니다."),
     },
     {
-      title: '전문성',
-      description: '경험 많은 전문가 팀이 최적의 솔루션을 제공합니다.',
+      title: t("전문성"),
+      description: t("경험 많은 전문가 팀이 최적의 솔루션을 제공합니다."),
     },
     {
-      title: '보안',
-      description: '최고 수준의 보안 표준으로 데이터를 보호합니다.',
+      title: t("보안"),
+      description: t("최고 수준의 보안 표준으로 데이터를 보호합니다."),
     },
   ];
 
@@ -54,9 +56,9 @@ export default function AboutSection() {
             About FairSysTech
           </h2>
           <p className="text-lg text-[#666666] leading-relaxed">
-            단순한 IT 지원을 넘어 기업의 생존과 성장을 결정짓는 핵심 동력을 설계합니다.<br/>
-            Fairsystech(페어시스텍)은 투명한 기술 원칙(Fair)과 고도화된 아키텍처(System)를<br/>
-            바탕으로 고객사의 디지털 전환을 완벽하게 지원하는 IT 인프라 전문 기업입니다
+            {t("단순한 IT 지원을 넘어 기업의 생존과 성장을 결정짓는 핵심 동력을 설계합니다.")}<br/>
+            {t("Fairsystech(페어시스텍)은 투명한 기술 원칙(Fair)과 고도화된 아키텍처(System)를")}<br/>
+            {t("바탕으로 고객사의 디지털 전환을 완벽하게 지원하는 IT 인프라 전문 기업입니다")}
           </p>
         </div>
 
@@ -85,12 +87,12 @@ export default function AboutSection() {
         {/* Mission statement */}
         <div className="mt-16 md:mt-20 p-12 bg-gradient-to-r from-[#17B8A0] to-[#0FA38A] rounded-lg text-white">
           <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            약속합니다.
+            {t("약속합니다.")}
           </h3>
           <p className="text-lg leading-relaxed">
-            문제 대응에 유연한 사고로 빠르게 대응하고 숙련된<br/>
-            기술로 가장 안정적인 결과물을 만들어 귀사의 비즈니스의<br/>
-            곁을 지키는 기술 파트너가 되겠습니다
+            {t("문제 대응에 유연한 사고로 빠르게 대응하고 숙련된")}<br/>
+            {t("기술로 가장 안정적인 결과물을 만들어 귀사의 비즈니스의")}<br/>
+            {t("곁을 지키는 기술 파트너가 되겠습니다")}
           </p>
         </div>
       </div>

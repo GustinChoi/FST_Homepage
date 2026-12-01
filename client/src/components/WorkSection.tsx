@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import { Network, Shield, Zap } from 'lucide-react';
 
 /**
@@ -9,24 +10,25 @@ import { Network, Shield, Zap } from 'lucide-react';
  */
 
 export default function WorkSection() {
+  const { t } = useLanguage();
   const services = [
     {
       icon: Network,
-      title: '네트워크 구축',
-      description: '기업의 규모와 요구사항에 맞춘 최적의 네트워크 인프라를 설계하고 구축합니다. 안정적이고 확장 가능한 솔루션으로 비즈니스 연속성을 보장합니다.',
-      features: ['네트워크 설계', '인프라 구축', '성능 최적화'],
+      title: t("네트워크 구축"),
+      description: t("기업의 규모와 요구사항에 맞춘 최적의 네트워크 인프라를 설계하고 구축합니다. 안정적이고 확장 가능한 솔루션으로 비즈니스 연속성을 보장합니다."),
+      features: [t("네트워크 설계"), t("인프라 구축"), t("성능 최적화")],
     },
     {
       icon: Shield,
-      title: '보안 솔루션',
-      description: '다층 방어 시스템으로 사이버 위협으로부터 기업을 보호합니다. 최신 보안 기술과 전문가 모니터링으로 24/7 안전을 제공합니다.',
-      features: ['위협 탐지', '침입 방지', '데이터 보호'],
+      title: t("보안 솔루션"),
+      description: t("다층 방어 시스템으로 사이버 위협으로부터 기업을 보호합니다. 최신 보안 기술과 전문가 모니터링으로 24/7 안전을 제공합니다."),
+      features: [t("위협 탐지"), t("침입 방지"), t("데이터 보호")],
     },
     {
       icon: Zap,
-      title: 'IT 솔루션',
-      description: '클라우드, 데이터베이스, 애플리케이션 등 다양한 IT 서비스를 통합적으로 제공합니다. 디지털 트랜스포메이션을 위한 완벽한 솔루션입니다.',
-      features: ['클라우드 서비스', '시스템 통합', '기술 지원'],
+      title: t("IT 솔루션"),
+      description: t("클라우드, 데이터베이스, 애플리케이션 등 다양한 IT 서비스를 통합적으로 제공합니다. 디지털 트랜스포메이션을 위한 완벽한 솔루션입니다."),
+      features: [t("클라우드 서비스"), t("시스템 통합"), t("기술 지원")],
     },
   ];
 
@@ -55,7 +57,7 @@ export default function WorkSection() {
             FairSysTech Services
           </h2>
           <p className="text-lg text-[#666666] leading-relaxed">
-            FairSysTech는 네트워크 구축부터 보안, IT 솔루션까지 기업의 모든 기술 요구사항을 충족합니다.
+            {t("FairSysTech는 네트워크 구축부터 보안, IT 솔루션까지 기업의 모든 기술 요구사항을 충족합니다.")}
           </p>
         </div>
 

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useIsMobile } from '@/hooks/useMobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { SheetTitle } from '@/components/ui/sheet';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 /**
  * Header Component - FairSysTech Navigation
@@ -23,6 +26,7 @@ const navItems = [
 ];
 
 export default function Header({ onNavClick }: HeaderProps) {
+  const { language } = useLanguage();
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
 
@@ -50,10 +54,11 @@ export default function Header({ onNavClick }: HeaderProps) {
           <img
             src="/horizontalCI.png"
             alt="FairSysTech Logo"
-            className="h-12 md:h-14 w-auto"
+            className="h-12 md:h-14 w-auto max-w-[42vw] object-contain"
           />
         </button>
 
+        <div className="flex items-center gap-3 md:gap-8">
         {/* Desktop Navigation */}
         {!isMobile && (
           <nav className="flex items-center gap-8">
@@ -69,11 +74,13 @@ export default function Header({ onNavClick }: HeaderProps) {
           </nav>
         )}
 
+        <LanguageSwitcher />
+
         {/* Mobile Navigation */}
         {isMobile && (
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <button className="p-2 hover:bg-[#F5F5F5] rounded-lg transition-colors">
+              <button aria-label={language === 'en' ? 'Open navigation menu' : '메뉴 열기'} className="p-2 hover:bg-[#F5F5F5] rounded-lg transition-colors">
                 {open ? (
                   <X className="w-6 h-6 text-[#1A1A1A]" />
                 ) : (
@@ -82,6 +89,7 @@ export default function Header({ onNavClick }: HeaderProps) {
               </button>
             </SheetTrigger>
             <SheetContent side="right" className="w-64 bg-white">
+              <SheetTitle className="sr-only">{language === 'en' ? 'Navigation menu' : '메뉴'}</SheetTitle>
               <nav className="flex flex-col gap-6 mt-8">
                 {navItems.map((item) => (
                   <button
@@ -96,6 +104,7 @@ export default function Header({ onNavClick }: HeaderProps) {
             </SheetContent>
           </Sheet>
         )}
+        </div>
       </div>
     </header>
   );
